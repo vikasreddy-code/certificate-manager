@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - CertManager{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h3 class="text-center mb-4">Create Account</h3>
+                <form method="POST" action="{{ url_for('register') }}">
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="role" class="form-label">Account Role</label>
+                        <select class="form-select" id="role" name="role" onchange="toggleIssuerFields()">
+                            <option value="User">Standard User (Recipient)</option>
+                            <option value="Issuer">Issuer (Institution)</option>
+                        </select>
+                    </div>
+
+                    <div id="issuer-fields" style="display: none;">
+                        <hr>
+                        <h5 class="mb-3">Issuer Information</h5>
+                        <div class="mb-3">
+                            <label for="organization_name" class="form-label">Organization Name</label>
+                            <input type="text" class="form-control" id="organization_name" name="organization_name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="contact_info" class="form-label">Contact Information</label>
+                            <input type="text" class="form-control" id="contact_info" name="contact_info" placeholder="Email or Phone">
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-success">Register</button>
+                    </div>
+                </form>
+                <div class="text-center mt-3">
+                    <p class="mb-0">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleIssuerFields() {
+    var role = document.getElementById("role").value;
+    var issuerFields = document.getElementById("issuer-fields");
+    var orgName = document.getElementById("organization_name");
+    
+    if (role === "Issuer") {
+        issuerFields.style.display = "block";
+        orgName.required = true;
+    } else {
+        issuerFields.style.display = "none";
+        orgName.required = false;
+    }
+}
+</script>
+{% endblock %}

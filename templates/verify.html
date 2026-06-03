@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Verify Certificate - CertManager{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-6 fw-bold">Certificate Verification Portal</h1>
+    <p class="text-muted">Enter the unique Certification ID to verify its authenticity.</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm mb-5">
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('verify') }}" class="d-flex">
+                    <input type="text" class="form-control form-control-lg me-2" name="certificate_id" placeholder="e.g. CERT-SRM-2026-001" value="{{ query if query else '' }}" required>
+                    <button type="submit" class="btn btn-primary btn-lg px-4">Verify</button>
+                </form>
+            </div>
+        </div>
+
+        {% if searched %}
+            {% if certificate %}
+                <div class="alert alert-success shadow-sm mb-4">
+                    <h4 class="alert-heading"><i class="bi bi-check-circle-fill"></i> Certificate is Valid</h4>
+                    <p class="mb-0">The certificate ID <strong>{{ certificate.certificate_id }}</strong> is authentic and securely registered in our system.</p>
+                </div>
+
+                <div class="card border-0 shadow-sm border-top border-success border-4">
+                    <div class="card-body p-4">
+                        <h5 class="card-title text-success mb-3">Verification Details</h5>
+                        <table class="table table-borderless table-sm mb-0">
+                            <tbody>
+                                <tr>
+                                    <th class="ps-0 text-muted w-35">Recipient:</th>
+                                    <td class="fw-bold">{{ certificate.recipient_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="ps-0 text-muted">Course:</th>
+                                    <td>{{ certificate.course_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="ps-0 text-muted">Issued By:</th>
+                                    <td>{{ certificate.organization_name }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="ps-0 text-muted">Issue Date:</th>
+                                    <td>{{ certificate.issue_date }}</td>
+                                </tr>
+                                <tr>
+                                    <th class="ps-0 text-muted">Current Status:</th>
+                                    <td><span class="badge bg-success">{{ certificate.status }}</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="mt-4 text-center">
+                            <a href="{{ url_for('view_certificate', id=certificate.id) }}" class="btn btn-outline-success">View Certificate Info</a>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <div class="alert alert-danger shadow-sm text-center">
+                    <h4 class="alert-heading">Certificate Not Found</h4>
+                    <p>The Certificate ID <strong>{{ query }}</strong> could not be found in our database.</p>
+                    <hr>
+                    <p class="mb-0 small">Please check the ID and try again, or contact the issuing organization.</p>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

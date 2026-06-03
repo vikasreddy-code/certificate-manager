@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Bulk Upload - CertManager{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-4">
+    <div class="col-md-8">
+        <h2>Bulk Upload Certificates</h2>
+        <p class="text-muted">Upload a CSV file to issue multiple certificates at once.</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-5 text-center">
+                <i class="bi bi-cloud-arrow-up display-1 text-primary mb-3" style="font-size: 4rem;"></i>
+                <h4>Upload CSV Data</h4>
+                <p class="text-muted mb-4">Please format your CSV with the following columns: <br><code>certificate_id, recipient_name, recipient_email, course_name, issue_date</code></p>
+                
+                <form method="POST" action="{{ url_for('upload_certificate') }}" enctype="multipart/form-data">
+                    <input class="form-control mb-4" type="file" id="formFile" name="file" accept=".csv" required>
+                    <button type="submit" class="btn btn-primary btn-lg px-5">Upload and Process</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

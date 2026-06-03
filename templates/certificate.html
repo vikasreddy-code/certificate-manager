@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Certificate Detail - {{ certificate.certificate_id }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Certificate Details</h2>
+            <div>
+                <a href="{{ url_for('download_certificate', id=certificate.id) }}" class="btn btn-outline-primary me-2">Download PDF</a>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-lg certificate-display-card">
+            <div class="card-body p-5 text-center">
+                
+                <h1 class="display-3 mb-4 org-title text-primary">{{ certificate.organization_name }}</h1>
+                <h3 class="text-uppercase text-muted mb-5 tracking-wide">Certificate of Completion</h3>
+                
+                <p class="lead mb-2">This is to certify that</p>
+                <h2 class="display-5 fw-bold mb-4 text-dark recipient-name">{{ certificate.recipient_name }}</h2>
+                
+                <p class="lead mb-2">has successfully completed</p>
+                <h3 class="mb-5 text-secondary">{{ certificate.course_name }}</h3>
+                
+                <div class="row mt-5 pt-4 text-start verify-footer">
+                    <div class="col-md-6 border-end">
+                        <p class="text-muted small mb-1">Issue Date</p>
+                        <p class="fw-bold">{{ certificate.issue_date }}</p>
+                        <p class="text-muted small mb-1 mt-3">Certificate ID</p>
+                        <p class="fw-bold">{{ certificate.certificate_id }}</p>
+                    </div>
+                    <div class="col-md-6 ps-md-4">
+                        <p class="text-muted small mb-1">Status</p>
+                        <span class="badge bg-success mb-3 fs-6">{{ certificate.status }}</span>
+                        <p class="text-muted small mb-1">Contact Issuer</p>
+                        <p class="fw-bold mb-0">{{ certificate.contact_info if certificate.contact_info else 'N/A' }}</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-4">
+            <strong>Public Verification Link:</strong> 
+            <a href="{{ request.url_root }}verify/{{ certificate.certificate_id }}" class="alert-link">
+                {{ request.url_root }}verify/{{ certificate.certificate_id }}
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

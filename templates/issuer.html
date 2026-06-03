@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Issue Certificate - CertManager{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-4">
+    <div class="col-md-8">
+        <h2>Issue New Certificate</h2>
+        <p class="text-muted">Fill out the details below to generate and issue a new certificate.</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+        <form method="POST" action="{{ url_for('issue_certificate') }}">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="certificate_id" class="form-label">Certificate ID (Unique String)</label>
+                    <input type="text" class="form-control" id="certificate_id" name="certificate_id" placeholder="e.g. CERT-2026-XYZ" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="issue_date" class="form-label">Issue Date</label>
+                    <input type="date" class="form-control" id="issue_date" name="issue_date" required>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label for="recipient_name" class="form-label">Recipient's Full Name</label>
+                    <input type="text" class="form-control" id="recipient_name" name="recipient_name" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="recipient_email" class="form-label">Recipient's Email</label>
+                    <input type="email" class="form-control" id="recipient_email" name="recipient_email" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="course_name" class="form-label">Course or Activity Name</label>
+                <input type="text" class="form-control" id="course_name" name="course_name" placeholder="e.g. B.Tech CSE (Cyber Security)" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="template_id" class="form-label">Select Certificate Template</label>
+                <select class="form-select" id="template_id" name="template_id" required>
+                    {% for template in templates %}
+                        <option value="{{ template.id }}">{{ template.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Issue Certificate</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

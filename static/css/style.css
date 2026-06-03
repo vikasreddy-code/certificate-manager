@@ -1,0 +1,60 @@
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f6f9;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.card {
+    transition: all 0.2s ease-in-out;
+}
+
+.certificate-display-card {
+    background: #ffffff;
+    border: 20px solid #e9ecef !important;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.certificate-display-card::before {
+    content: '';
+    position: absolute;
+    top: 5px; bottom: 5px; left: 5px; right: 5px;
+    border: 2px solid #dee2e6;
+    pointer-events: none;
+}
+
+.org-title {
+    font-family: 'Georgia', serif;
+    letter-spacing: 1.5px;
+}
+
+.recipient-name {
+    font-family: 'Georgia', serif;
+    border-bottom: 3px solid #0d6efd;
+    display: inline-block;
+    padding-bottom: 8px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.tracking-wide {
+    letter-spacing: 0.2em;
+}
+
+.verify-footer p {
+    margin-bottom: 0.2rem;
+}
+
+/* Enhancing forms */
+.form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+.w-35 {
+    width: 35%;
+}
